@@ -1,0 +1,203 @@
+
+.starting-line {
+    position: relative;
+    overflow: hidden;
+}
+
+.environment, .cockpit, .landscape {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.environment {
+    z-index: 0;
+}
+
+.cockpit {
+    z-index: 1;
+}
+
+.interface {
+    position: absolute;
+    z-index: 2;
+}
+
+.landscape {
+  background: #123046 url('./golden-sunrise.webp') center 32% / cover no-repeat;
+}
+
+@media (orientation: portrait) {
+  .landscape {
+    /* Let the sky extend above the image to keep both summit and sun in view. */
+    background:
+      linear-gradient(#123046 21%, transparent 38%),
+      url('./golden-sunrise.webp') 68% 21svh / clamp(130%, 110svh, 220%) auto no-repeat,
+      #12271f;
+  }
+}
+
+/* Keep the bend above the dash and the treetops behind the roof. */
+.road {
+  position: absolute;
+  inset: 0 -24% 10% -17%;
+  background: url('./forest-highway.webp') center / 100% 100% no-repeat;
+}
+
+@media (orientation: portrait) {
+  .road {
+    inset: 15% -53% 13% -40%;
+    mask-image: linear-gradient(transparent, black 22%);
+  }
+}
+
+.cockpit {
+  --driver: calc(22.5% * var(--cabin-scale));
+  --wheel: min(39vw, 72svh);
+}
+
+.interior {
+  position: absolute;
+  inset: 0;
+  filter: brightness(.85);
+}
+
+/* Pin the roof and dashboard independently so cropping never flattens the dials. */
+.interior::before,
+.interior::after {
+  content: '';
+  position: absolute;
+  aspect-ratio: 1672 / 941;
+  background: url('./cabin-wide.webp') center / contain no-repeat;
+}
+
+.interior::before {
+  top: 0;
+  left: 0;
+  width: 128%;
+  clip-path: inset(0 0 79%);
+}
+
+.interior::after {
+  width: calc(100% * var(--cabin-scale));
+  top: var(--dash-top);
+  translate: 0 -76%;
+  clip-path: inset(23% 0 0);
+}
+
+.steering-wheel {
+  position: absolute;
+  left: var(--driver);
+  top: 97%;
+  translate: -50% -50%;
+  width: var(--wheel);
+  aspect-ratio: 1;
+  background: url('./wheel.webp') center / contain no-repeat;
+}
+
+.interface {
+  left: 10%;
+  text-shadow: 0 2px 10px #09131d;
+}
+
+/* Crop the cabin around the driver on narrow screens. Anchor the roof
+   and dash separately so the mirror and gauges stay proportional. */
+@media (max-aspect-ratio: 4/3) {
+  .cockpit {
+    --driver: 38%;
+    --wheel: clamp(45vw, 55svh, 80vw);
+  }
+
+  .interior::before,
+  .interior::after {
+    background-image: url('./cabin.webp');
+  }
+
+  .interior::before {
+    left: auto;
+    right: 0;
+    width: 135%;
+    clip-path: inset(0 0 79%);
+  }
+
+  .interior::after {
+    width: calc(var(--wheel) / .37);
+    left: var(--driver);
+    translate: -32.7% 0;
+    top: auto;
+    bottom: -2%;
+    mask-image: linear-gradient(transparent 46%, black 66%);
+  }
+}
+
+[data-engine="ready"] .interior {
+  filter: brightness(1.15);
+}
+
+.ignition {
+  position: absolute;
+  z-index: 3;
+  left: calc(49.6% * var(--cabin-scale));
+  top: calc(var(--dash-top) + 13vw * var(--cabin-scale) * 941 / 1672);
+  translate: -50% -50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .55em;
+  min-height: 44px;
+  white-space: nowrap;
+  background: transparent;
+  border: 0;
+  color: #ffe2af;
+  font: 600 clamp(14px, 1.25vw, 22px) system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.ignition span:first-child {
+  font-size: 1.45em;
+}
+
+.ignition:hover, .ignition:focus-visible {
+  color: white;
+  text-shadow: 0 0 12px #ffb45b;
+}
+
+.ignition:focus-visible {
+  outline: 2px solid #ffd393;
+  outline-offset: 2px;
+}
+
+.ignition[aria-disabled="true"] {
+  cursor: default;
+  text-shadow: 0 0 12px #ffb45b;
+}
+
+@media (max-aspect-ratio: 4/3), (max-width: 900px), (max-height: 440px) {
+  .ignition {
+    left: auto;
+    top: auto;
+    translate: none;
+    bottom: 5%;
+    right: 5%;
+    background: #171414f5;
+    border: 1px solid #ba9260;
+    border-radius: 2rem;
+    padding: 0 1em;
+  }
+}
+
+@media (aspect-ratio > 4/3) {
+  /* Keep the left pillar fixed and crop the passenger side. */
+  .starting-line {
+    --cabin-scale: 1.4;
+    --dash-top: min(75%, 94% - 13vw * var(--cabin-scale) * 941 / 1672);
+  }
+
+  .interface {
+    left: 9%;
+  }
+
+  .interface h1 {
+    font-size: min(7vw, 7rem);
+  }
+}

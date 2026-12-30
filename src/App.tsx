@@ -1,9 +1,7 @@
-import { SceneIntro } from './components/SceneIntro'
+import { StartingLine } from './scenes/StartingLine'
 
 export function App() {
   return (
-    <main className="starting-line">
-      <SceneIntro title="Shreya Sahai" tagline="Driven by curiosity"/>
-    </main>
+    <StartingLine />
   )
 }
