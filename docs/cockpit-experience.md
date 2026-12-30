@@ -27,3 +27,7 @@ Use a relative viewport-height scene with absolutely positioned layers. Group th
 ## Second review — ignition
 
 Add a native Start engine button with visible keyboard focus. Support click, touch, Enter and Space. Switch from parked to starting to ready once per activation, illuminate the instruments, and announce readiness. Ignore repeat activation while starting and skip the animation for reduced motion. Driving and Workshop arrival belong to later work.
+
+## Journey lighting
+
+Open at the Starting Line with a golden sunrise over Mount Rainier. Reserve the pink and purple alpine sunset for the final stop, The Road Ahead.
