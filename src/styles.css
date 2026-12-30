@@ -8,10 +8,6 @@ body {
   min-height: 100svh;
   box-sizing: border-box;
   padding: 15svh 8vw;
-  background:
-    url('./ridge.svg') center bottom / 100% 55% no-repeat,
-    radial-gradient(circle at 72% 58%, #fff6ce 0 4vmin, #ffbf7866 4.2vmin, transparent 28vmin),
-    linear-gradient(#112735, #524c65 35%, #ed9878 56%, #ffd591 68%, #233743);
 }
 
 h1 {
